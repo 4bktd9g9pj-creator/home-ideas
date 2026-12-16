@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Куда поставить и как применить</title>
+  <style>
+    :root {
+      --bg: #f4f4f1;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #15803d;
+      --accent-hover: #166534;
+      --accent-soft: #dcfce7;
+      --border: #e4e4e7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    .tabs {
+      display: inline-flex;
+      background: #e4e4e7;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .tab.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 700px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .step-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafafa;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .badge-off {
+      font-size: 12px;
+      background: #e4e4e7;
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: #f4f4f5; }
+    .btn-sm.active-toggle {
+      background: #18181b;
+      color: #fff;
+      border-color: #18181b;
+    }
+    .preview-wrap {
+      margin-top: 10px;
+      border: 1px dashed #a1a1aa;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      background: #fff;
+    }
+    .preview-wrap img {
+      max-width: 100%;
+      max-height: 165px;
+      border-radius: 8px;
+      display: none;
+      margin: 0 auto 8px;
+    }
+    .preview-placeholder {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .cam-box {
+      display: none;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+    .cam-box video {
+      width: 100%;
+      max-height: 220px;
+      border-radius: 8px;
+      background: #000;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+    }
+    .btn-main {
+      margin-top: 16px;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-main:hover { background: var(--accent-hover); }
+    .compare {
+      display: none;
+      margin-bottom: 18px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .compare-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fafafa;
+      text-align: center;
+    }
+    .compare-card img {
+      max-width: 100%;
+      max-height: 140px;
+      border-radius: 8px;
+      display: block;
+      margin: 6px auto 0;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .spot {
+      background: var(--accent-soft);
+      color: #14532d;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .card ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .card ol li { margin-bottom: 4px; }
+    .fav-btn {
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fav-btn.saved {
+      background: var(--accent-soft);
+      border-color: #86efac;
+      color: #166534;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>Куда поставить и как применить</h1>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" id="tab-pick" role="tab" aria-selected="true">Подбор</button>
+        <button type="button" class="tab" id="tab-fav" role="tab" aria-selected="false">Избранное (<span id="fav-count">0</span>)</button>
+      </div>
+    </div>
+
+    <section id="view-pick">
+      <form class="panel" id="pick-form">
+        <div class="steps-grid">
+          <!-- Шаг 1: Комната -->
+          <div class="step-box" id="room-step">
+            <div class="step-head">
+              <span class="step-title">1. Комната (по желанию)</span>
+              <button type="button" class="btn-sm" id="btn-skip-room">Не фотографировать комнату</button>
+            </div>
+
+            <div id="room-controls">
+              <div class="actions-row">
+                <button type="button" class="btn-sm" id="btn-cam-room">Сфоткать комнату</button>
+                <button type="button" class="btn-sm" id="btn-file-room">Загрузить фото</button>
+              </div>
+              <input type="file" id="file-room" accept="image/*" capture="environment" hidden />
+
+              <div class="cam-box" id="cam-box-room">
+                <video id="video-room" autoplay playsinline></video>
+                <div class="actions-row" style="justify-content:center;">
+                  <button type="button" class="btn-sm" id="snap-room">Сделать снимок</button>
+                  <button type="button" class="btn-sm" id="close-cam-room">Закрыть камеру</button>
+                </div>
+              </div>
+
+              <div class="preview-wrap" id="preview-wrap-room">
+                <span class="preview-placeholder" id="placeholder-room">Фото комнаты не выбрано</span>
+                <img id="img-room" alt="Фото комнаты" />
+                <div class="actions-row" id="clear-wrap-room" style="justify-content:center; display:none;">
+                  <button type="button" class="btn-sm" id="clear-room">Убрать фото комнаты</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="room-skipped-note" style="display:none; margin-top:8px;">
+              <span class="badge-off">Без фото комнаты</span>
+              <p class="preview-placeholder" style="margin:8px 0 0;">Подскажем универсальные места в комнате под тип вещи.</p>
+            </div>
+          </div>
+
+          <!-- Шаг 2: Вещь / материал -->
+          <div class="step-box">
+            <div class="step-head">
+              <span class="step-title">2. Вещь или материал</span>
+            </div>
+
+            <div class="actions-row">
+              <button type="button" class="btn-sm" id="btn-cam-item">Сфоткать вещь</button>
+              <button type="button" class="btn-sm" id="btn-file-item">Загрузить фото</button>
+            </div>
+            <input type="file" id="file-item" accept="image/*" capture="environment" hidden />
+
+            <div class="cam-box" id="cam-box-item">
+              <video id="video-item" autoplay playsinline></video>
+              <div class="actions-row" style="justify-content:center;">
+                <button type="button" class="btn-sm" id="snap-item">Сделать снимок</button>
+                <button type="button" class="btn-sm" id="close-cam-item">Закрыть камеру</button>
+              </div>
+            </div>
+
+            <div class="preview-wrap">
+              <span class="preview-placeholder" id="placeholder-item">Фото вещи не выбрано</span>
+              <img id="img-item" alt="Фото вещи" />
+              <div class="actions-row" id="clear-wrap-item" style="justify-content:center; display:none;">
+                <button type="button" class="btn-sm" id="clear-item">Убрать фото вещи</button>
+              </div>
+            </div>
+
+            <label for="category">Категория</label>
+            <select id="category">
+              <option value="wood">Дерево, доски, бруски</option>
+              <option value="fabric">Ткань, плед, одежда, обрезки</option>
+              <option value="glass">Банки, бутылки, стекло</option>
+              <option value="tile">Плитка, камень, стройматериалы</option>
+              <option value="decor">Декор, коробки, мелочи</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-main">Показать идеи и куда поставить</button>
+      </form>
+
+      <div class="panel compare" id="compare-panel">
+        <strong>Сверка фото</strong>
+        <div class="compare-grid" id="compare-grid"></div>
+      </div>
+
+      <div class="cards" id="ideas-list"></div>
+    </section>
+
+    <section id="view-fav" style="display:none;">
+      <div class="cards" id="fav-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "room_item_favs_v1";
+
+    const IDEAS_DB = {
+      wood: [
+        {
+          id: "wood-1",
+          title: "Настенная или настольная мини-полка",
+          spotWithRoom: "На свободном участке стены у стола, кровати или на подоконнике с учётом освещения на фото комнаты.",
+          spotNoRoom: "На свободной стене у рабочего стола, дивана или на широком подоконнике.",
+          steps: [
+            "Подровняй края и пройдись наждачкой.",
+            "Собери полку уголками или саморезами.",
+            "Закрепи на стене или поставь на ровную поверхность."
+          ]
+        },
+        {
+          id: "wood-2",
+          title: "Подставка под горячее или кашпо",
+          spotWithRoom: "На обеденном столе, тумбе или у окна, где не будет мешать проходу по фото комнаты.",
+          spotNoRoom: "На столе, тумбе или у окна в светлой зоне комнаты.",
+          steps: [
+            "Нарежь бруски одинаковой длины.",
+            "Склей или скрепи в плотную площадку.",
+            "Покрой маслом или оставь как есть для горячей посуды."
+          ]
+        },
+        {
+          id: "wood-3",
+          title: "Ящик для мелочей и проводов",
+          spotWithRoom: "Под столом, на нижней полке шкафа или в углу комнаты из кадров.",
+          spotNoRoom: "Под столом, на нижней полке стеллажа или в углу у шкафа.",
+          steps: [
+            "Собери короб из дна и четырёх бортиков.",
+            "Внутри при желании сделай перегородку.",
+            "Сложи зарядки, пульты или канцелярию."
+          ]
+        }
+      ],
+      fabric: [
+        {
+          id: "fabric-1",
+          title: "Чехол на подушку или сиденье стула",
+          spotWithRoom: "На диван, кресло или стул, который виден на фото комнаты.",
+          spotNoRoom: "На диван, кресло, кровать или стул.",
+          steps: [
+            "Измерь подушку или сиденье с припуском 1,5 см.",
+            "Выкрои две детали и сшей по краям.",
+            "Надень чехол и зафиксируй завязками или кнопками."
+          ]
+        },
+        {
+          id: "fabric-2",
+          title: "Плетёный коврик из полос ткани",
+          spotWithRoom: "У кровати, кресла или в прихожей на открытом участке пола.",
+          spotNoRoom: "У кровати, рабочего кресла или у входа в комнату.",
+          steps: [
+            "Нарежь ткань на длинные полосы шириной 3–4 см.",
+            "Сплети косу или скрути жгут нужной длины.",
+            "Сверни по спирали и сшей между собой."
+          ]
+        },
+        {
+          id: "fabric-3",
+          title: "Мягкий мешочек для хранения мелочей",
+          spotWithRoom: "На комод, открытую полку или крючок рядом с местом хранения.",
+          spotNoRoom: "На комод, открытую полку или повесить на крючок у шкафа.",
+          steps: [
+            "Сложи отрез вдвое и прошей бок и низ.",
+            "Подверни верхний край под кулиску.",
+            "Продень шнурок или ленту."
+          ]
+        }
+      ],
+      glass: [
+        {
+          id: "glass-1",
+          title: "Органайзер для кистей, ручек или мелочей",
+          spotWithRoom: "На стол, комод или полку в зоне работы и отдыха.",
+          spotNoRoom: "На письменный стол, туалетный столик или открытую полку.",
+          steps: [
+            "Сними старые этикетки и вымой банку или бутылку.",
+            "Высуши внутри и снаружи.",
+            "Поставь ручки, кисти, ватные палочки или крепеж."
+          ]
+        },
+        {
+          id: "glass-2",
+          title: "Ваза или подсвечник",
+          spotWithRoom: "На стол, тумбу или подоконник подальше от сквозняка.",
+          spotNoRoom: "На стол, тумбу, консоль или подоконник.",
+          steps: [
+            "Удали остатки клея и отполируй стекло.",
+            "При желании обвяжи горлышко шпагатом.",
+            "Поставь сухоцветы, ветки или свечу в стаканчике."
+          ]
+        },
+        {
+          id: "glass-3",
+          title: "Ёмкость для сыпучих или домашних заготовок",
+          spotWithRoom: "На кухонную полку или шкафчик по соседству с рабочей зоной.",
+          spotNoRoom: "На кухонную полку или в шкаф для хранения.",
+          steps: [
+            "Тщательно вымой тару и проверь крышку.",
+            "Полностью просуши перед засыпкой.",
+            "Подпиши содержимое, если нужно."
+          ]
+        }
+      ],
+      tile: [
+        {
+          id: "tile-1",
+          title: "Подставка под горячие кастрюли и кружки",
+          spotWithRoom: "На обеденный или кухонный стол в пределах досягаемости.",
+          spotNoRoom: "На кухонный или журнальный стол.",
+          steps: [
+            "Протри плитку от пыли и остатков раствора.",
+            "Приклей на обратную сторону фетр или пробку.",
+            "Используй под горячую посуду."
+          ]
+        },
+        {
+          id: "tile-2",
+          title: "Основа под горшок с растением",
+          spotWithRoom: "На подоконник или полку рядом с окном.",
+          spotNoRoom: "На подоконник или подставку у окна.",
+          steps: [
+            "Очисти края от острых сколов.",
+            "Подложи мягкие накладки под низ.",
+            "Поставь сверху горшок с цветком."
+          ]
+        },
+        {
+          id: "tile-3",
+          title: "Фрагмент мозаики или декоративный лоток",
+          spotWithRoom: "На комод или столик для ключей и мелких вещей.",
+          spotNoRoom: "На комод, тумбу или столик у входа.",
+          steps: [
+            "Подбери целые кусочки или аккуратно раздели по шву.",
+            "Выложи узор на плотной основе.",
+            "Дай клею высохнуть перед использованием."
+          ]
+        }
+      ],
+      decor: [
+        {
+          id: "decor-1",
+          title: "Акцент на полке или тумбе",
+          spotWithRoom: "На открытую полку, комод или тумбу, где нужен визуальный центр.",
+          spotNoRoom: "На открытую полку, комод или прикроватную тумбу.",
+          steps: [
+            "Освободи небольшой участок от лишних вещей.",
+            "Поставь вещь в центр или чуть со смещением.",
+            "Добавь рядом 1–2 сочетающихся предмета."
+          ]
+        },
+        {
+          id: "decor-2",
+          title: "Коробка для сезонных или редких вещей",
+          spotWithRoom: "На верхнюю полку шкафа или под кровать.",
+          spotNoRoom: "На верхнюю полку шкафа, в гардеробную или под кровать.",
+          steps: [
+            "Проверь, что стенки держат форму.",
+            "Сложи внутрь сезонные мелочи или документы.",
+            "Убери на место хранения."
+          ]
+        },
+        {
+          id: "decor-3",
+          title: "Подставка для мелочей у входа или кровати",
+          spotWithRoom: "На тумбу у кровати или консоль у двери.",
+          spotNoRoom: "На тумбу у кровати или столик у входа.",
+          steps: [
+            "Протри поверхность от пыли.",
+            "Определи вещь под ключи, украшения или очки.",
+            "Оставь на постоянном месте."
+          ]
+        }
+      ]
+    };
+
+    let roomSkipped = false;
+    let roomPhotoUrl = "";
+    let itemPhotoUrl = "";
+    const streams = { room: null, item: null };
+
+    const tabPick = document.getElementById("tab-pick");
+    const tabFav = document.getElementById("tab-fav");
+    const viewPick = document.getElementById("view-pick");
+    const viewFav = document.getElementById("view-fav");
+    const favCountEl = document.getElementById("fav-count");
+
+    const btnSkipRoom = document.getElementById("btn-skip-room");
+    const roomControls = document.getElementById("room-controls");
+    const roomSkippedNote = document.getElementById("room-skipped-note");
+
+    const fileRoom = document.getElementById("file-room");
+    const fileItem = document.getElementById("file-item");
+    const imgRoom = document.getElementById("img-room");
+    const imgItem = document.getElementById("img-item");
+    const placeholderRoom = document.getElementById("placeholder-room");
+    const placeholderItem = document.getElementById("placeholder-item");
+    const clearWrapRoom = document.getElementById("clear-wrap-room");
+    const clearWrapItem = document.getElementById("clear-wrap-item");
+
+    const comparePanel = document.getElementById("compare-panel");
+    const compareGrid = document.getElementById("compare-grid");
+    const ideasList = document.getElementById("ideas-list");
+    const favList = document.getElementById("fav-list");
+    const categorySelect = document.getElementById("category");
+
+    function loadFavs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveFavs(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateFavCount();
+    }
+
+    function updateFavCount() {
+      favCountEl.textContent = String(loadFavs().length);
+    }
+
+    function stopCamera(kind) {
+      if (streams[kind]) {
+        streams[kind].getTracks().forEach(t => t.stop());
+        streams[kind] = null;
+      }
+      document.getElementById(`cam-box-${kind}`).style.display = "none";
+      const video = document.getElementById(`video-${kind}`);
+      video.srcObject = null;
+    }
+
+    async function openCamera(kind) {
+      stopCamera(kind);
+      const box = document.getElementById(`cam-box-${kind}`);
+      const video = document.getElementById(`video-${kind}`);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById(`file-${kind}`).click();
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        streams[kind] = stream;
+        video.srcObject = stream;
+        box.style.display = "block";
+      } catch {
+        document.getElementById(`file-${kind}`).click();
+      }
+    }
+
+    function setPhoto(kind, url) {
+      if (kind === "room") {
+        if (roomPhotoUrl && roomPhotoUrl.startsWith("blob:")) URL.revokeObjectURL(roomPhotoUrl);
+        roomPhotoUrl = url || "";
+        if (roomPhotoUrl) {
+          imgRoom.src = roomPhotoUrl;
+          imgRoom.style.display = "block";
+          placeholderRoom.style.display = "none";
+          clearWrapRoom.style.display = "flex";
+        } else {
+          imgRoom.removeAttribute("src");
+          imgRoom.style.display = "none";
+          placeholderRoom.style.display = "block";
+          clearWrapRoom.style.display = "none";
+        }
+      } else {
+        if (itemPhotoUrl && itemPhotoUrl.startsWith("blob:")) URL.revokeObjectURL(itemPhotoUrl);
+        itemPhotoUrl = url || "";
+        if (itemPhotoUrl) {
+          imgItem.src = itemPhotoUrl;
+          imgItem.style.display = "block";
+          placeholderItem.style.display = "none";
+          clearWrapItem.style.display = "flex";
+        } else {
+          imgItem.removeAttribute("src");
+          imgItem.style.display = "none";
+          placeholderItem.style.display = "block";
+          clearWrapItem.style.display = "none";
+        }
+      }
+      renderCompare();
+    }
+
+    function setRoomSkipped(skip) {
+      roomSkipped = skip;
+      if (roomSkipped) {
+        stopCamera("room");
+        setPhoto("room", "");
+        fileRoom.value = "";
+        roomControls.style.display = "none";
+        roomSkippedNote.style.display = "block";
+        btnSkipRoom.textContent = "Добавить фото комнаты";
+        btnSkipRoom.classList.add("active-toggle");
+      } else {
+        roomControls.style.display = "block";
+        roomSkippedNote.style.display = "none";
+        btnSkipRoom.textContent = "Не фотографировать комнату";
+        btnSkipRoom.classList.remove("active-toggle");
+      }
+      renderCompare();
+    }
+
+    function renderCompare() {
+      const hasRoom = !roomSkipped && Boolean(roomPhotoUrl);
+      const hasItem = Boolean(itemPhotoUrl);
+      if (!hasRoom && !hasItem) {
+        comparePanel.style.display = "none";
+        compareGrid.innerHTML = "";
+        return;
+      }
+      comparePanel.style.display = "block";
+      const parts = [];
+      if (hasRoom) {
+        parts.push(`<div class="compare-card"><strong>Комната</strong><img src="${roomPhotoUrl}" alt="Фото комнаты" /></div>`);
+      }
+      if (hasItem) {
+        parts.push(`<div class="compare-card"><strong>Вещь / материал</strong><img src="${itemPhotoUrl}" alt="Фото вещи" /></div>`);
+      }
+      compareGrid.innerHTML = parts.join("");
+    }
+
+    function getCurrentIdeas() {
+      const cat = categorySelect.value;
+      const base = IDEAS_DB[cat] || IDEAS_DB.wood;
+      const useRoomSpot = !roomSkipped && Boolean(roomPhotoUrl);
+      return base.map(item => ({
+        ...item,
+        category: cat,
+        spot: useRoomSpot ? item.spotWithRoom : item.spotNoRoom
+      }));
+    }
+
+    function toggleFav(idea) {
+      const favs = loadFavs();
+      const idx = favs.findIndex(x => x.id === idea.id);
+      if (idx >= 0) {
+        favs.splice(idx, 1);
+      } else {
+        favs.push({
+          id: idea.id,
+          title: idea.title,
+          spot: idea.spot,
+          steps: idea.steps
+        });
+      }
+      saveFavs(favs);
+      renderIdeas();
+      renderFavs();
+    }
+
+    function renderIdeas() {
+      const favIds = new Set(loadFavs().map(x => x.id));
+      const items = getCurrentIdeas();
+      ideasList.innerHTML = items.map(item => {
+        const isSaved = favIds.has(item.id);
+        return `
+          <article class="card" data-id="${item.id}">
+            <div>
+              <h3>${item.title}</h3>
+              <div class="spot"><strong>Куда поставить:</strong> ${item.spot}</div>
+              <ol>${item.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+            </div>
+            <button type="button" class="fav-btn ${isSaved ? "saved" : ""}" data-fav-id="${item.id}">
+              ${isSaved ? "В избранном" : "В избранное"}
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderFavs() {
+      const favs = loadFavs();
+      if (!favs.length) {
+        favList.innerHTML = `<div class="empty">В избранном пока пусто. Нажми «В избранное» на любой карточке.</div>`;
+        return;
+      }
+      favList.innerHTML = favs.map(item => `
+        <article class="card">
+          <div>
+            <h3>${item.title}</h3>
+            <div class="spot"><strong>Куда поставить:</strong> ${item.spot}</div>
+            <ol>${item.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+          </div>
+          <button type="button" class="fav-btn saved" data-fav-id="${item.id}">Убрать из избранного</button>
+        </article>
+      `).join("");
+    }
+
+    btnSkipRoom.addEventListener("click", () => setRoomSkipped(!roomSkipped));
+    document.getElementById("btn-cam-room").addEventListener("click", () => openCamera("room"));
+    document.getElementById("btn-cam-item").addEventListener("click", () => openCamera("item"));
+    document.getElementById("btn-file-room").addEventListener("click", () => fileRoom.click());
+    document.getElementById("btn-file-item").addEventListener("click", () => fileItem.click());
+
+    document.getElementById("close-cam-room").addEventListener("click", () => stopCamera("room"));
+    document.getElementById("close-cam-item").addEventListener("click", () => stopCamera("item"));
+
+    document.getElementById("snap-room").addEventListener("click", () => {
+      const video = document.getElementById("video-room");
+      if (!video.videoWidth) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0);
+      setPhoto("room", canvas.toDataURL("image/jpeg", 0.9));
+      stopCamera("room");
+    });
+
+    document.getElementById("snap-item").addEventListener("click", () => {
+      const video = document.getElementById("video-item");
+      if (!video.videoWidth) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0);
+      setPhoto("item", canvas.toDataURL("image/jpeg", 0.9));
+      stopCamera("item");
+    });
+
+    fileRoom.addEventListener("change", () => {
+      const file = fileRoom.files && fileRoom.files[0];
+      if (!file) return;
+      setPhoto("room", URL.createObjectURL(file));
+    });
+
+    fileItem.addEventListener("change", () => {
+      const file = fileItem.files && fileItem.files[0];
+      if (!file) return;
+      setPhoto("item", URL.createObjectURL(file));
+    });
+
+    document.getElementById("clear-room").addEventListener("click", () => {
+      fileRoom.value = "";
+      setPhoto("room", "");
+    });
+
+    document.getElementById("clear-item").addEventListener("click", () => {
+      fileItem.value = "";
+      setPhoto("item", "");
+    });
+
+    document.getElementById("pick-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      renderIdeas();
+    });
+
+    categorySelect.addEventListener("change", renderIdeas);
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-fav-id]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-fav-id");
+      const all = Object.values(IDEAS_DB).flat();
+      const useRoomSpot = !roomSkipped && Boolean(roomPhotoUrl);
+      const found = all.find(x => x.id === id);
+      if (found) {
+        toggleFav({
+          id: found.id,
+          title: found.title,
+          spot: useRoomSpot ? found.spotWithRoom : found.spotNoRoom,
+          steps: found.steps
+        });
+      }
+    });
+
+    tabPick.addEventListener("click", () => {
+      tabPick.classList.add("active");
+      tabPick.setAttribute("aria-selected", "true");
+      tabFav.classList.remove("active");
+      tabFav.setAttribute("aria-selected", "false");
+      viewPick.style.display = "block";
+      viewFav.style.display = "none";
+    });
+
+    tabFav.addEventListener("click", () => {
+      stopCamera("room");
+      stopCamera("item");
+      tabFav.classList.add("active");
+      tabFav.setAttribute("aria-selected", "true");
+      tabPick.classList.remove("active");
+      tabPick.setAttribute("aria-selected", "false");
+      viewFav.style.display = "block";
+      viewPick.style.display = "none";
+      renderFavs();
+    });
+
+    updateFavCount();
+    renderIdeas();
+    renderFavs();
+  </script>
+</body>
+</html>
